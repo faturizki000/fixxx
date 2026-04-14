@@ -3,55 +3,19 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
-  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "type-check": "tsc --noEmit",
-    "test": "vitest run src/tests",
-    "test:watch": "vitest",
-    "test:unit": "vitest run src/tests/**/*.{test,spec}.{ts,tsx}",
-    "test:e2e": "vitest run src/tests/pages/**/*.test.tsx",
-    "test:coverage": "vitest run --coverage"
-  },
-  "dependencies": {
-    "@fontsource/inter": "^5.2.8",
-    "@supabase/supabase-js": "^2.49.4",
-    "html5-qrcode": "^2.3.8",
-    "lucide-react": "^1.8.0",
-    "qrcode.react": "^4.2.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-router-dom": "^6.30.0",
-    "zustand": "^5.0.3"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.25.0",
-    "@tailwindcss/vite": "^4.1.4",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.1",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.4.1",
-    "@vitest/coverage-v8": "^3.1.1",
-    "autoprefixer": "^10.4.21",
-    "eslint": "^9.25.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "globals": "^16.0.0",
-    "jsdom": "^26.1.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.4",
-    "typescript": "~5.8.3",
-    "typescript-eslint": "^8.30.1",
-    "vite": "^6.3.3",
-    "vitest": "^3.2.4"
+    "dev:web": "npm --workspace=@karyo-os/web dev",
+    "dev:api": "npm --workspace=@karyo-os/api dev",
+    "build:web": "npm --workspace=@karyo-os/web build",
+    "build:api": "npm --workspace=@karyo-os/api build",
+    "build": "npm run build:api && npm run build:web",
+    "lint:web": "npm --workspace=@karyo-os/web lint",
+    "lint:api": "npm --workspace=@karyo-os/api lint",
+    "lint": "npm run lint:web && npm run lint:api",
+    "type-check": "npm --workspace=@karyo-os/web run type-check && npm --workspace=@karyo-os/api run type-check"
   }
 }

@@ -1,0 +1,6 @@
+{
+  "name": "@karyo-os/ui",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts"
+}
